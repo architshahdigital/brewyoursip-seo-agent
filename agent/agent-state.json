@@ -5,12 +5,32 @@
   "brand": "Brew Your Sip",
   "heritage": "Unik Tea Centre (Est. 1988, Kolkata)",
   "startedAt": "2026-09-22T08:44:40.872Z",
-  "lastRunAt": "2026-12-02T00:32:51.422Z",
+  "lastRunAt": "2026-12-03T05:44:32.163Z",
   "totalAuditsRun": 1,
   "totalBlogsCreated": 3,
   "totalGmbPostsQueued": 3,
   "shopifyThemeSynced": false,
   "logs": [
+    {
+      "timestamp": "2026-12-03T05:44:32.163Z",
+      "message": "GitHub Actions: Synced 15 GSC queries",
+      "type": "health"
+    },
+    {
+      "timestamp": "2026-12-03T05:44:31.104Z",
+      "message": "GitHub Actions: Processed GMB post \"Fresh 2026 Darjeeling First Flush Is Here! 🌸🍃\"",
+      "type": "local"
+    },
+    {
+      "timestamp": "2026-12-03T05:44:31.103Z",
+      "message": "GitHub Actions: Created blog \"Darjeeling First Flush: The Definitive 2026 Guide to Himalayan Terroir and Spring Harvest\" [E-E-A-T: 100/100]",
+      "type": "blog"
+    },
+    {
+      "timestamp": "2026-12-03T05:44:25.541Z",
+      "message": "GitHub Actions: Verified site health (HTTP 200)",
+      "type": "health"
+    },
     {
       "timestamp": "2026-12-02T00:32:51.421Z",
       "message": "GitHub Actions: Synced 15 GSC queries",
@@ -238,26 +258,6 @@
     },
     {
       "timestamp": "2026-09-22T08:52:54.084Z",
-      "message": "Shopify theme: Synchronized seo-schema.liquid and updated theme.liquid with Speakable AEO tags",
-      "type": "shopify"
-    },
-    {
-      "timestamp": "2026-09-22T08:52:54.082Z",
-      "message": "Starting scheduled 24x7 autonomous optimization cycle...",
-      "type": "cron"
-    },
-    {
-      "timestamp": "2026-09-22T08:46:55.713Z",
-      "message": "Shopify theme: Synchronized seo-schema.liquid and updated theme.liquid with Speakable AEO tags",
-      "type": "shopify"
-    },
-    {
-      "timestamp": "2026-09-22T08:46:55.711Z",
-      "message": "Starting scheduled 24x7 autonomous optimization cycle...",
-      "type": "cron"
-    },
-    {
-      "timestamp": "2026-09-22T08:44:40.883Z",
       "message": "Shopify theme: Synchronized seo-schema.liquid and updated theme.liquid with Speakable AEO tags",
       "type": "shopify"
     }
@@ -537,18 +537,18 @@
     "connected": true,
     "siteUrl": "sc-domain:brewyoursip.com",
     "queryCount": 15,
-    "checkedAt": "2026-12-02T00:32:51.420Z"
+    "checkedAt": "2026-12-03T05:44:32.161Z"
   },
   "gscInsights": {
     "connected": true,
     "siteUrl": "sc-domain:brewyoursip.com",
-    "period": "2026-11-04 to 2026-12-02",
+    "period": "2026-11-05 to 2026-12-03",
     "topQueries": [
       {
         "query": "most tea consuming state in india",
         "clicks": 2,
-        "impressions": 31,
-        "ctr": 6.45,
+        "impressions": 32,
+        "ctr": 6.25,
         "position": 2
       },
       {
@@ -561,15 +561,15 @@
       {
         "query": "bharat mein sabse jyaada chai peene wala rajya",
         "clicks": 1,
-        "impressions": 36,
-        "ctr": 2.78,
-        "position": 3.1
+        "impressions": 42,
+        "ctr": 2.38,
+        "position": 3
       },
       {
         "query": "bharat mein sabse jyada chai peene wala rajya",
         "clicks": 1,
-        "impressions": 22,
-        "ctr": 4.55,
+        "impressions": 24,
+        "ctr": 4.17,
         "position": 2.9
       },
       {
@@ -603,16 +603,16 @@
       {
         "query": "india me sabse jyada chai pine wala state",
         "clicks": 1,
-        "impressions": 25,
-        "ctr": 4,
+        "impressions": 27,
+        "ctr": 3.7,
         "position": 2.3
       },
       {
         "query": "is green tea and jasmine tea the same",
         "clicks": 1,
-        "impressions": 15,
-        "ctr": 6.67,
-        "position": 8.9
+        "impressions": 16,
+        "ctr": 6.25,
+        "position": 8.8
       },
       {
         "query": "jasmine tea caffeine vs green tea",
@@ -624,29 +624,29 @@
       {
         "query": "most tea drinking state in india",
         "clicks": 1,
-        "impressions": 28,
-        "ctr": 3.57,
+        "impressions": 29,
+        "ctr": 3.45,
         "position": 1.4
       },
       {
         "query": "pearl green tea",
         "clicks": 1,
-        "impressions": 28,
-        "ctr": 3.57,
-        "position": 1.9
+        "impressions": 29,
+        "ctr": 3.45,
+        "position": 1.8
       },
       {
         "query": "which state drink more tea in india",
         "clicks": 1,
-        "impressions": 21,
-        "ctr": 4.76,
-        "position": 1.6
+        "impressions": 23,
+        "ctr": 4.35,
+        "position": 1.7
       },
       {
         "query": "भारत में सबसे ज्यादा चाय पीने वाला राज्य",
         "clicks": 1,
-        "impressions": 38,
-        "ctr": 2.63,
+        "impressions": 39,
+        "ctr": 2.56,
         "position": 4.3
       }
     ],
