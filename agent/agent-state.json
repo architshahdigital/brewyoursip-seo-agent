@@ -5,12 +5,32 @@
   "brand": "Brew Your Sip",
   "heritage": "Unik Tea Centre (Est. 1988, Kolkata)",
   "startedAt": "2026-09-22T08:44:40.872Z",
-  "lastRunAt": "2026-12-04T07:44:17.647Z",
+  "lastRunAt": "2026-12-04T16:34:14.940Z",
   "totalAuditsRun": 1,
   "totalBlogsCreated": 3,
   "totalGmbPostsQueued": 3,
   "shopifyThemeSynced": false,
   "logs": [
+    {
+      "timestamp": "2026-12-04T16:34:14.939Z",
+      "message": "GitHub Actions: Synced 15 GSC queries",
+      "type": "health"
+    },
+    {
+      "timestamp": "2026-12-04T16:34:13.879Z",
+      "message": "GitHub Actions: Processed GMB post \"Fresh 2026 Darjeeling First Flush Is Here! 🌸🍃\"",
+      "type": "local"
+    },
+    {
+      "timestamp": "2026-12-04T16:34:13.877Z",
+      "message": "GitHub Actions: Created blog \"Darjeeling First Flush: The Definitive 2026 Guide to Himalayan Terroir and Spring Harvest\" [E-E-A-T: 100/100]",
+      "type": "blog"
+    },
+    {
+      "timestamp": "2026-12-04T16:34:07.898Z",
+      "message": "GitHub Actions: Verified site health (HTTP 200)",
+      "type": "health"
+    },
     {
       "timestamp": "2026-12-04T07:44:17.646Z",
       "message": "GitHub Actions: Synced 15 GSC queries",
@@ -238,26 +258,6 @@
     },
     {
       "timestamp": "2026-11-27T17:50:46.795Z",
-      "message": "Starting scheduled 24x7 autonomous optimization cycle...",
-      "type": "cron"
-    },
-    {
-      "timestamp": "2026-09-22T09:06:24.795Z",
-      "message": "Shopify theme: Synchronized seo-schema.liquid and updated theme.liquid with Speakable AEO tags",
-      "type": "shopify"
-    },
-    {
-      "timestamp": "2026-09-22T09:06:24.792Z",
-      "message": "Starting scheduled 24x7 autonomous optimization cycle...",
-      "type": "cron"
-    },
-    {
-      "timestamp": "2026-09-22T09:04:44.800Z",
-      "message": "Shopify theme: Synchronized seo-schema.liquid and updated theme.liquid with Speakable AEO tags",
-      "type": "shopify"
-    },
-    {
-      "timestamp": "2026-09-22T09:04:44.798Z",
       "message": "Starting scheduled 24x7 autonomous optimization cycle...",
       "type": "cron"
     }
@@ -537,7 +537,7 @@
     "connected": true,
     "siteUrl": "sc-domain:brewyoursip.com",
     "queryCount": 15,
-    "checkedAt": "2026-12-04T07:44:17.645Z"
+    "checkedAt": "2026-12-04T16:34:14.937Z"
   },
   "gscInsights": {
     "connected": true,
@@ -547,9 +547,9 @@
       {
         "query": "most tea consuming state in india",
         "clicks": 2,
-        "impressions": 33,
-        "ctr": 6.06,
-        "position": 1.9
+        "impressions": 37,
+        "ctr": 5.41,
+        "position": 2
       },
       {
         "query": "bharat me sabse jyada chai pine wala rajya",
@@ -589,15 +589,15 @@
       {
         "query": "highest tea consuming state in india",
         "clicks": 1,
-        "impressions": 12,
-        "ctr": 8.33,
-        "position": 1.2
+        "impressions": 14,
+        "ctr": 7.14,
+        "position": 1.3
       },
       {
         "query": "highest tea consumption state in india",
         "clicks": 1,
-        "impressions": 5,
-        "ctr": 20,
+        "impressions": 6,
+        "ctr": 16.67,
         "position": 2
       },
       {
@@ -610,9 +610,9 @@
       {
         "query": "india me sabse jyada chai pine wala state",
         "clicks": 1,
-        "impressions": 28,
-        "ctr": 3.57,
-        "position": 2.3
+        "impressions": 29,
+        "ctr": 3.45,
+        "position": 2.4
       },
       {
         "query": "is green tea and jasmine tea the same",
@@ -631,22 +631,22 @@
       {
         "query": "most tea drinking state in india",
         "clicks": 1,
-        "impressions": 33,
-        "ctr": 3.03,
+        "impressions": 35,
+        "ctr": 2.86,
         "position": 1.5
       },
       {
         "query": "pearl green tea",
         "clicks": 1,
-        "impressions": 28,
-        "ctr": 3.57,
-        "position": 1.8
+        "impressions": 33,
+        "ctr": 3.03,
+        "position": 1.9
       },
       {
         "query": "which state drink more tea in india",
         "clicks": 1,
-        "impressions": 24,
-        "ctr": 4.17,
+        "impressions": 25,
+        "ctr": 4,
         "position": 1.7
       }
     ],
