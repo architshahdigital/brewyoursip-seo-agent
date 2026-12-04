@@ -5,12 +5,32 @@
   "brand": "Brew Your Sip",
   "heritage": "Unik Tea Centre (Est. 1988, Kolkata)",
   "startedAt": "2026-09-22T08:44:40.872Z",
-  "lastRunAt": "2026-12-04T06:26:58.214Z",
+  "lastRunAt": "2026-12-04T07:44:17.647Z",
   "totalAuditsRun": 1,
   "totalBlogsCreated": 3,
   "totalGmbPostsQueued": 3,
   "shopifyThemeSynced": false,
   "logs": [
+    {
+      "timestamp": "2026-12-04T07:44:17.646Z",
+      "message": "GitHub Actions: Synced 15 GSC queries",
+      "type": "health"
+    },
+    {
+      "timestamp": "2026-12-04T07:44:16.903Z",
+      "message": "GitHub Actions: Processed GMB post \"Fresh 2026 Darjeeling First Flush Is Here! 🌸🍃\"",
+      "type": "local"
+    },
+    {
+      "timestamp": "2026-12-04T07:44:16.902Z",
+      "message": "GitHub Actions: Created blog \"Darjeeling First Flush: The Definitive 2026 Guide to Himalayan Terroir and Spring Harvest\" [E-E-A-T: 100/100]",
+      "type": "blog"
+    },
+    {
+      "timestamp": "2026-12-04T07:44:11.339Z",
+      "message": "GitHub Actions: Verified site health (HTTP 200)",
+      "type": "health"
+    },
     {
       "timestamp": "2026-12-04T06:26:58.213Z",
       "message": "GitHub Actions: Synced 15 GSC queries",
@@ -238,26 +258,6 @@
     },
     {
       "timestamp": "2026-09-22T09:04:44.798Z",
-      "message": "Starting scheduled 24x7 autonomous optimization cycle...",
-      "type": "cron"
-    },
-    {
-      "timestamp": "2026-09-22T09:00:40.902Z",
-      "message": "Shopify theme: Synchronized seo-schema.liquid and updated theme.liquid with Speakable AEO tags",
-      "type": "shopify"
-    },
-    {
-      "timestamp": "2026-09-22T09:00:40.900Z",
-      "message": "Starting scheduled 24x7 autonomous optimization cycle...",
-      "type": "cron"
-    },
-    {
-      "timestamp": "2026-09-22T08:59:43.065Z",
-      "message": "Shopify theme: Synchronized seo-schema.liquid and updated theme.liquid with Speakable AEO tags",
-      "type": "shopify"
-    },
-    {
-      "timestamp": "2026-09-22T08:59:43.063Z",
       "message": "Starting scheduled 24x7 autonomous optimization cycle...",
       "type": "cron"
     }
@@ -537,7 +537,7 @@
     "connected": true,
     "siteUrl": "sc-domain:brewyoursip.com",
     "queryCount": 15,
-    "checkedAt": "2026-12-04T06:26:58.212Z"
+    "checkedAt": "2026-12-04T07:44:17.645Z"
   },
   "gscInsights": {
     "connected": true,
