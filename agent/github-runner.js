@@ -11,6 +11,8 @@ const { BLOG_EDITORIAL_CALENDAR, pickNextBlogTopic, generateDynamicBlogArticle }
 const { GMB_POST_SCHEDULE, generateNextGmbPost } = require('./gmb-local-agent');
 const { exportWordPressDraft, publishToWordPress, syncWordPressSchema } = require('./wordpress-connector');
 const { fetchGscInsights, publishGmbPost } = require('./google-connectors');
+const { fetchLiveWooProducts } = require('./woocommerce-catalog');
+const { runWooAndGscAudit } = require('./woocommerce-auditor');
 
 // Parse task flag
 const args = process.argv.slice(2);
@@ -51,8 +53,9 @@ async function runGithubAction() {
   if (task === 'daily_cycle' || task === 'generate_blog') {
     console.log(`\n✍️ [2/3] Generating SEO, AEO & GEO Friendly Blog Guide...`);
     // Pick next unpublished topic (Calendar -> GSC Top Queries -> Extended Tea Topics)
+    const wooProducts = await fetchLiveWooProducts();
     const template = pickNextBlogTopic(state);
-    const newBlog = await generateDynamicBlogArticle(template);
+    const newBlog = await generateDynamicBlogArticle(template, wooProducts);
 
     // Track published slug so future runs create new articles instead of repeating the same one
     const latestForSlug = loadState();
@@ -154,10 +157,21 @@ async function runGithubAction() {
     logActivity(`GitHub Actions GSC Error: ${gscResult.error}`, 'warning');
   }
 
-  // Save updated timestamp without overwriting logs
-  const finalState = loadState();
-  finalState.lastRunAt = new Date().toISOString();
-  saveState(finalState);
+  // 5. WooCommerce Product & GSC CTR Audit
+  console.log(`\n🛒 [5/5] Auditing Live WooCommerce Products & GSC Conversion Opportunities...`);
+  const wooGscAudit = await runWooAndGscAudit(freshState.gscInsights);
+  const auditState = loadState();
+  auditState.wooGscAudit = wooGscAudit;
+  auditState.lastRunAt = new Date().toISOString();
+  saveState(auditState);
+  console.log(`   ✅ Scanned ${wooGscAudit.totalProductsScanned} live WooCommerce products (${wooGscAudit.productIssuesCount} issues, ${wooGscAudit.gscOpportunities.length} GSC CTR/Page-2 opportunities)`);
+  if (wooGscAudit.gscOpportunities.length > 0) {
+    stepSummary += `### 🛒 5. WooCommerce & GSC Growth Opportunities\n`;
+    wooGscAudit.gscOpportunities.forEach(o => {
+      stepSummary += `- **${o.type}** (\`${o.query}\`, pos ${o.position}, CTR ${o.ctr}): ${o.action}\n`;
+    });
+    stepSummary += `\n`;
+  }
 
   // Write GitHub Actions Step Summary if in runner
   if (process.env.GITHUB_STEP_SUMMARY) {

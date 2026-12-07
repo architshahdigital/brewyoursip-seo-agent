@@ -7,6 +7,7 @@
 
 const axios = require('axios');
 const { BRAND_ENTITY, generateAeoQuickAnswer, generateSpeakableSchema } = require('./aeo-geo-engine');
+const { FALLBACK_PRODUCTS, renderShopThisTeaSection } = require('./woocommerce-catalog');
 
 const EXTENDED_TEA_TOPICS = [
   {
@@ -730,16 +731,29 @@ function buildArticleHtml(meta) {
   `;
 }
 
+function injectWooProductCards(html, meta, products = FALLBACK_PRODUCTS) {
+  const shopSection = renderShopThisTeaSection(`${meta.title} ${meta.focusKeyword}`, products);
+  if (!shopSection) return html;
+  if (html.includes('<footer class="blog-author-card"')) {
+    return html.replace('<footer class="blog-author-card"', `${shopSection}\n  <footer class="blog-author-card"`);
+  }
+  return html.replace('</article>', `${shopSection}\n</article>`);
+}
+
 // Generates complete, publication-ready 1,500+ word article HTML & Markdown with full E-E-A-T
-function generateFullBlogArticle(articleMeta) {
+function generateFullBlogArticle(articleMeta, products = FALLBACK_PRODUCTS) {
   const meta = articleMeta || BLOG_EDITORIAL_CALENDAR[0];
-  const htmlContent = buildArticleHtml(meta);
+  let htmlContent = buildArticleHtml(meta);
+  htmlContent = htmlContent
+    .replace(/https:\/\/www\.brewyoursip\.com\/collections\/darjeeling-tea/g, 'https://brewyoursip.com/product/first-flush-loose-darjeeling-tea/')
+    .replace(/https:\/\/www\.brewyoursip\.com\/collections\/assam-tea/g, 'https://brewyoursip.com/product/diamond-ctc-chai/');
+  htmlContent = injectWooProductCards(htmlContent, meta, products);
   const eeatAudit = auditEeatScore(htmlContent, meta);
 
   return {
     ...meta,
     html: htmlContent,
-    speakableSchema: generateSpeakableSchema(`https://www.brewyoursip.com/blogs/tea-terroir/${meta.slug}`, meta.title),
+    speakableSchema: generateSpeakableSchema(`https://brewyoursip.com/${meta.slug}/`, meta.title),
     eeatAudit: eeatAudit,
     createdAt: new Date().toISOString()
   };
@@ -806,10 +820,10 @@ function pickNextBlogTopic(state) {
 }
 
 // Generate an original 1,500+ word E-E-A-T article using Gemini when GEMINI_API_KEY is available
-async function generateDynamicBlogArticle(meta) {
+async function generateDynamicBlogArticle(meta, products = FALLBACK_PRODUCTS) {
   const isCoreTemplate = BLOG_EDITORIAL_CALENDAR.some(c => c.slug === meta.slug);
   if (isCoreTemplate || !process.env.GEMINI_API_KEY) {
-    return generateFullBlogArticle(meta);
+    return generateFullBlogArticle(meta, products);
   }
 
   try {
@@ -846,10 +860,11 @@ Return ONLY the raw HTML starting with <article and ending with </article>.`;
     generatedHtml = generatedHtml.replace(/^```html\s*/i, '').replace(/```\s*$/i, '').trim();
 
     if (generatedHtml.includes('<article') && generatedHtml.length > 1500) {
+      generatedHtml = injectWooProductCards(generatedHtml, meta, products);
       return {
         ...meta,
         html: generatedHtml,
-        speakableSchema: generateSpeakableSchema(`https://www.brewyoursip.com/${meta.slug}/`, meta.title),
+        speakableSchema: generateSpeakableSchema(`https://brewyoursip.com/${meta.slug}/`, meta.title),
         eeatAudit: auditEeatScore(generatedHtml, meta),
         generatedByGemini: true,
         createdAt: new Date().toISOString()
@@ -859,7 +874,7 @@ Return ONLY the raw HTML starting with <article and ending with </article>.`;
     console.warn(`   ⚠️ Gemini article generation fallback: ${err.response?.data?.error?.message || err.message}`);
   }
 
-  return generateFullBlogArticle(meta);
+  return generateFullBlogArticle(meta, products);
 }
 
 module.exports = {
