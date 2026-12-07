@@ -67,7 +67,16 @@ jobs:
           GBP_ACCOUNT_ID: ${{ secrets.GBP_ACCOUNT_ID }}
           GBP_LOCATION_ID: ${{ secrets.GBP_LOCATION_ID }}
         run: |
-          TASK_NAME="${{ github.event.inputs.task || 'daily_cycle' }}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            case "${{ github.event.schedule }}" in
+              "0 12 * * 1,4") TASK_NAME="generate_blog" ;;
+              "0 8 * * 5")    TASK_NAME="generate_gmb" ;;
+              *)              TASK_NAME="audit" ;;
+            esac
+          else
+            TASK_NAME="${{ github.event.inputs.task || 'daily_cycle' }}"
+          fi
+          echo "Running task: $TASK_NAME"
           node agent/github-runner.js --task="$TASK_NAME"
 
       - name: 💾 Commit Generated Content & State Back to GitHub

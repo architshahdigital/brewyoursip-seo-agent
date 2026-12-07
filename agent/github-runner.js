@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
 const { loadState, saveState, logActivity } = require('./agent-worker');
-const { BLOG_EDITORIAL_CALENDAR, generateFullBlogArticle } = require('./blog-writer');
+const { BLOG_EDITORIAL_CALENDAR, pickNextBlogTopic, generateDynamicBlogArticle } = require('./blog-writer');
 const { GMB_POST_SCHEDULE, generateNextGmbPost } = require('./gmb-local-agent');
 const { exportWordPressDraft, publishToWordPress, syncWordPressSchema } = require('./wordpress-connector');
 const { fetchGscInsights, publishGmbPost } = require('./google-connectors');
@@ -50,10 +50,24 @@ async function runGithubAction() {
   // 2. Blog Post Generation
   if (task === 'daily_cycle' || task === 'generate_blog') {
     console.log(`\n✍️ [2/3] Generating SEO, AEO & GEO Friendly Blog Guide...`);
-    // Pick next topic or rotate
-    const blogIndex = state.blogs.length % BLOG_EDITORIAL_CALENDAR.length;
-    const template = BLOG_EDITORIAL_CALENDAR[blogIndex];
-    const newBlog = generateFullBlogArticle(template);
+    // Pick next unpublished topic (Calendar -> GSC Top Queries -> Extended Tea Topics)
+    const template = pickNextBlogTopic(state);
+    const newBlog = await generateDynamicBlogArticle(template);
+
+    // Track published slug so future runs create new articles instead of repeating the same one
+    const latestForSlug = loadState();
+    const publishedSlugs = Array.isArray(latestForSlug.publishedSlugs)
+      ? latestForSlug.publishedSlugs
+      : ['darjeeling-first-flush-terroir-guide-2026'];
+    if (!publishedSlugs.includes(newBlog.slug)) {
+      publishedSlugs.push(newBlog.slug);
+    }
+    latestForSlug.publishedSlugs = publishedSlugs;
+    if (!latestForSlug.blogs.some(b => b.slug === newBlog.slug)) {
+      latestForSlug.blogs.unshift(newBlog);
+      latestForSlug.totalBlogsCreated = latestForSlug.blogs.length;
+    }
+    saveState(latestForSlug);
 
     // Save WordPress draft & optionally publish via WP REST API
     syncWordPressSchema();

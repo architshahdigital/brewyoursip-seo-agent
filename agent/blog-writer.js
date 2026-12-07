@@ -5,7 +5,51 @@
  * with internal Shopify product links, AEO answer boxes, GEO citations, and 16:9 images.
  */
 
+const axios = require('axios');
 const { BRAND_ENTITY, generateAeoQuickAnswer, generateSpeakableSchema } = require('./aeo-geo-engine');
+
+const EXTENDED_TEA_TOPICS = [
+  {
+    slug: "darjeeling-second-flush-muscatel-guide",
+    title: "Darjeeling Second Flush Muscatel: Why Summer Harvest Tea Tastes Like Sweet Muscat Grapes",
+    metaDescription: "Explore the science and terroir behind Darjeeling Second Flush muscatel tea. ISO 3103 cupping notes, jassid leafhopper stress, and brewing guide by Brew Your Sip.",
+    focusKeyword: "darjeeling second flush muscatel tea",
+    readTimeMinutes: 8,
+    category: "Terroir & Harvest Guides"
+  },
+  {
+    slug: "jasmine-tea-vs-green-tea-caffeine-benefits",
+    title: "Jasmine Tea vs. Green Tea: Caffeine, Antioxidants, and Aroma Science Explained",
+    metaDescription: "Is jasmine tea the same as green tea? Compare caffeine levels, EGCG antioxidants, night-blooming scenting craft, and brewing temperatures.",
+    focusKeyword: "jasmine tea caffeine vs green tea",
+    readTimeMinutes: 7,
+    category: "Tea Education & Craft"
+  },
+  {
+    slug: "pearl-green-tea-gunpowder-brewing-guide",
+    title: "Pearl Green Tea: How Rolled Whole Leaves Lock In Freshness and Sweet Umami",
+    metaDescription: "Discover why pearl-rolled green tea stays fresher longer, how to steep it without bitterness, and what Kolkata tea tasters look for in every batch.",
+    focusKeyword: "pearl green tea",
+    readTimeMinutes: 7,
+    category: "Brewing Masterclass"
+  },
+  {
+    slug: "nilgiri-frost-tea-winter-harvest-guide",
+    title: "Nilgiri Frost Tea: India's Rare High-Elevation Winter Harvest From the Blue Mountains",
+    metaDescription: "Learn how freezing winter nights in the Nilgiris create fragrant, brisk single-estate frost teas with zero astringency.",
+    focusKeyword: "nilgiri frost tea",
+    readTimeMinutes: 8,
+    category: "Terroir & Harvest Guides"
+  },
+  {
+    slug: "authentic-masala-chai-whole-spices-guide",
+    title: "Authentic Indian Masala Chai: Why Whole-Spice Blending Beats Artificial Tea Dust",
+    metaDescription: "Master authentic Kolkata-style masala chai using single-estate Assam leaves, green cardamom, ginger, and fresh whole spices.",
+    focusKeyword: "authentic indian masala chai",
+    readTimeMinutes: 8,
+    category: "Brewing Masterclass"
+  }
+];
 
 const BLOG_EDITORIAL_CALENDAR = [
   {
@@ -701,8 +745,128 @@ function generateFullBlogArticle(articleMeta) {
   };
 }
 
+function slugifyTopic(text) {
+  return String(text || 'artisan-tea-guide')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 70);
+}
+
+// Pick the next unpublished blog topic from Calendar -> GSC Top Queries -> Extended Tea Topics
+function pickNextBlogTopic(state) {
+  const published = new Set(state.publishedSlugs || ['darjeeling-first-flush-terroir-guide-2026']);
+
+  // 1. Check core editorial calendar first
+  const nextCal = BLOG_EDITORIAL_CALENDAR.find(item => !published.has(item.slug));
+  if (nextCal) return nextCal;
+
+  // 2. Check live Google Search Console queries for real search demand
+  const gscQueries = (state.gscInsights && Array.isArray(state.gscInsights.topQueries))
+    ? state.gscInsights.topQueries
+    : [];
+
+  for (const row of gscQueries) {
+    const q = (row.query || '').trim();
+    if (!q || q.length < 8 || /[$₹0-9]{3,}|\?$/.test(q) || !/[a-zA-Z]{3,}/.test(q)) continue;
+    if (!/tea|chai|flush|darjeeling|assam|green|jasmine|brew|leaf/i.test(q)) continue;
+    const slug = slugifyTopic(q);
+    if (!published.has(slug)) {
+      const titleCase = q.replace(/\b\w/g, c => c.toUpperCase());
+      return {
+        slug,
+        title: `${titleCase}: Master Tea Taster's Complete Guide`,
+        metaDescription: `Expert guide on ${q} by Brew Your Sip (Unik Tea Centre, Est. 1988). Tested ISO 3103 cupping notes, brewing science, and single-estate sourcing.`,
+        focusKeyword: q.toLowerCase(),
+        readTimeMinutes: 8,
+        category: "Tea Education & Craft",
+        heroImageName: `${slug.replace(/-/g, '_')}_16_9`,
+        heroImagePrompt: `Cinematic 16:9 wide shot commercial tea photography illustrating ${q}, steaming glass teapot and whole loose leaf tea on warm natural slate, morning sunlight, 8k.`,
+        imageAlt: `${titleCase} — Brew Your Sip single-estate loose leaf tea guide`,
+        topicSummary: `In-depth guide answering "${q}" with ISO 3103 cupping lab notes.`
+      };
+    }
+  }
+
+  // 3. Fall back to extended editorial topics
+  const nextExt = EXTENDED_TEA_TOPICS.find(item => !published.has(item.slug));
+  if (nextExt) {
+    return {
+      ...nextExt,
+      heroImageName: `${nextExt.slug.replace(/-/g, '_')}_16_9`,
+      heroImagePrompt: `Cinematic 16:9 wide shot commercial beverage photography for ${nextExt.title}, artisan loose leaf tea on natural stone, warm sunlight, 8k.`,
+      imageAlt: `${nextExt.title} — Brew Your Sip`,
+      topicSummary: nextExt.metaDescription
+    };
+  }
+
+  // 4. Cycle cleanly if all exhausted
+  const idx = published.size % BLOG_EDITORIAL_CALENDAR.length;
+  return BLOG_EDITORIAL_CALENDAR[idx];
+}
+
+// Generate an original 1,500+ word E-E-A-T article using Gemini when GEMINI_API_KEY is available
+async function generateDynamicBlogArticle(meta) {
+  const isCoreTemplate = BLOG_EDITORIAL_CALENDAR.some(c => c.slug === meta.slug);
+  if (isCoreTemplate || !process.env.GEMINI_API_KEY) {
+    return generateFullBlogArticle(meta);
+  }
+
+  try {
+    const prompt = `Write a comprehensive, 1,400+ word publication-ready HTML blog article body for Brew Your Sip (www.brewyoursip.com, Unik Tea Centre Pvt Ltd, Est. 1988 in Kolkata, Founder & Master Tea Taster: Ashok Shah).
+Topic: "${meta.title}"
+Focus Keyword: "${meta.focusKeyword}"
+
+STRICT RULES:
+1. Do NOT include <h1>, <html>, <head>, or <body> tags. Start directly with <article class="artisan-blog-post" itemscope itemtype="https://schema.org/BlogPosting">.
+2. NEVER mention the words "E-E-A-T", "EEAT", "SEO", or "AEO" in the visible text.
+3. Use ONLY inline styles compatible with a light cream WordPress theme (#f4efe6, #f9f7f2, #f2f5f3 backgrounds; #1b4332 forest green headings; #3d5245 body text; #d6cfc2 borders). NEVER use var(--...) or dark-mode rgba(255,255,255,...).
+4. Include:
+   - An editorial byline bar naming Ashok Shah (Founder & Chief Tea Taster, Unik Tea Centre Est. 1988, Kolkata) and "ISO 3103 Cupping Lab Verified".
+   - A 16:9 hero image block: <img src="/images/generated/${meta.heroImageName}.jpg" alt="${meta.imageAlt}" style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; display:block;" />
+   - A <div id="aeo-quick-answer" style="background:#f2f5f3; border-left:4px solid #1b4332; padding:1.35rem; border-radius:8px; margin:2rem 0;"> with a 45-60 word direct answer.
+   - An ISO 3103 Cupping Protocol box (2.83g leaf, 140ml water, 5 min porcelain bowl test) with Dry Leaf, Wet Leaf, Liquor Hue, and Palate notes.
+   - A structured HTML comparison <table> with #ebe5d8 header and #d6cfc2 cell borders.
+   - Practical brewing temperatures, TDS water guidance, and internal links to https://www.brewyoursip.com.
+   - Author Bio card for Ashok Shah with an "AS" forest-green monogram circle.
+   - A 3-question FAQ section at the end.
+Return ONLY the raw HTML starting with <article and ending with </article>.`;
+
+    const apiKey = process.env.GEMINI_API_KEY.trim();
+    const res = await axios.post(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.7, maxOutputTokens: 4096 }
+      },
+      { timeout: 45000 }
+    );
+
+    let generatedHtml = res.data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    generatedHtml = generatedHtml.replace(/^```html\s*/i, '').replace(/```\s*$/i, '').trim();
+
+    if (generatedHtml.includes('<article') && generatedHtml.length > 1500) {
+      return {
+        ...meta,
+        html: generatedHtml,
+        speakableSchema: generateSpeakableSchema(`https://www.brewyoursip.com/${meta.slug}/`, meta.title),
+        eeatAudit: auditEeatScore(generatedHtml, meta),
+        generatedByGemini: true,
+        createdAt: new Date().toISOString()
+      };
+    }
+  } catch (err) {
+    console.warn(`   ⚠️ Gemini article generation fallback: ${err.response?.data?.error?.message || err.message}`);
+  }
+
+  return generateFullBlogArticle(meta);
+}
+
 module.exports = {
   BLOG_EDITORIAL_CALENDAR,
+  EXTENDED_TEA_TOPICS,
+  pickNextBlogTopic,
   generateFullBlogArticle,
+  generateDynamicBlogArticle,
   auditEeatScore
 };
