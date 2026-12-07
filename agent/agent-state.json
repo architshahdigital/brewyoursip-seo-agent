@@ -5,12 +5,22 @@
   "brand": "Brew Your Sip",
   "heritage": "Unik Tea Centre (Est. 1988, Kolkata)",
   "startedAt": "2026-09-22T08:44:40.872Z",
-  "lastRunAt": "2026-12-07T04:53:10.349Z",
+  "lastRunAt": "2026-12-07T17:40:17.946Z",
   "totalAuditsRun": 1,
   "totalBlogsCreated": 4,
   "totalGmbPostsQueued": 3,
   "shopifyThemeSynced": false,
   "logs": [
+    {
+      "timestamp": "2026-12-07T17:40:16.605Z",
+      "message": "GitHub Actions: Synced 15 GSC queries",
+      "type": "health"
+    },
+    {
+      "timestamp": "2026-12-07T17:40:15.847Z",
+      "message": "GitHub Actions: Verified site health (HTTP 200)",
+      "type": "health"
+    },
     {
       "timestamp": "2026-12-07T04:53:09.786Z",
       "message": "GitHub Actions: Synced 15 GSC queries",
@@ -250,16 +260,6 @@
       "timestamp": "2026-11-30T17:32:25.447Z",
       "message": "GitHub Actions: Verified site health (HTTP 200)",
       "type": "health"
-    },
-    {
-      "timestamp": "2026-11-29T14:38:14.186Z",
-      "message": "GitHub Actions: Synced 15 GSC queries",
-      "type": "health"
-    },
-    {
-      "timestamp": "2026-11-29T14:38:13.356Z",
-      "message": "GitHub Actions: Processed GMB post \"Fresh 2026 Darjeeling First Flush Is Here! 🌸🍃\"",
-      "type": "local"
     }
   ],
   "blogs": [
@@ -608,7 +608,7 @@
     "connected": true,
     "siteUrl": "sc-domain:brewyoursip.com",
     "queryCount": 15,
-    "checkedAt": "2026-12-07T04:53:09.785Z"
+    "checkedAt": "2026-12-07T17:40:16.603Z"
   },
   "gscInsights": {
     "connected": true,
@@ -743,7 +743,7 @@
     "highest-tea-consumption-state-in-india"
   ],
   "wooGscAudit": {
-    "auditedAt": "2026-12-07T04:53:10.348Z",
+    "auditedAt": "2026-12-07T17:40:17.945Z",
     "totalProductsScanned": 16,
     "productIssuesCount": 0,
     "productIssues": [],
