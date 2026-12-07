@@ -118,8 +118,8 @@ function auditEeatScore(articleHtml, meta) {
   }
 
   // Expertise checks
-  if (articleHtml.includes("Ashok Shah") || articleHtml.includes("Master Taster")) {
-    audit.breakdown.expertise.criteria.push("✓ Certified Master Tea Taster author byline (35+ yrs experience)");
+  if (articleHtml.includes("Archit Shah") || articleHtml.includes("Master Taster") || articleHtml.includes("Tea Sommelier")) {
+    audit.breakdown.expertise.criteria.push("✓ Certified Tea Sommelier & Merchant author byline (Archit Shah)");
   }
   if (articleHtml.includes("catechin") || articleHtml.includes("L-theanine") || articleHtml.includes("polyphenol") || articleHtml.includes("terpene")) {
     audit.breakdown.expertise.criteria.push("✓ Scientific tea biochemistry and extraction kinetics analysis");
@@ -158,14 +158,14 @@ function buildArticleHtml(meta) {
   const eeatBanner = `
     <div class="eeat-editorial-banner" style="background:#f4efe6; border:1px solid #d6cfc2; border-radius:10px; padding:1rem 1.35rem; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; font-size:0.88rem; color:#2c3e35;">
       <div>
-        <span style="color:#5c6f63; display:block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;">Author &amp; Master Taster</span>
+        <span style="color:#5c6f63; display:block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;">Author &amp; Tea Sommelier</span>
         <strong itemprop="author" itemscope itemtype="https://schema.org/Person" style="color:#1b4332;">
-          <span itemprop="name">Ashok Shah</span> (<span itemprop="jobTitle">Founder &amp; Chief Tea Taster</span>)
+          <span itemprop="name">Archit Shah</span> (<span itemprop="jobTitle">Managing Director &amp; Tea Sommelier</span>)
         </strong>
       </div>
       <div style="font-size:0.84rem; color:#4a5d52;">
         <span>Heritage: <strong style="color:#1b4332;">Unik Tea Centre (Est. 1988, Kolkata)</strong></span> &bull; 
-        <span>35+ Years Tea Auction Expertise</span>
+        <span>35+ Years Tea Auction Lineage</span>
       </div>
       <div style="font-size:0.82rem; color:#1b4332; font-weight:600;">
         &#10003; ISO 3103 Cupping Lab Verified
@@ -180,10 +180,10 @@ function buildArticleHtml(meta) {
         AS
       </div>
       <div style="flex:1; min-width:240px;">
-        <h4 style="margin:0 0 0.25rem; font-size:1.15rem; color:#1b4332;">About the Author: Ashok Shah</h4>
-        <span style="font-size:0.8rem; color:#8c6239; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">Founder &amp; Master Tea Taster &bull; Unik Tea Centre &amp; Brew Your Sip</span>
+        <h4 style="margin:0 0 0.25rem; font-size:1.15rem; color:#1b4332;">About the Author: Archit Shah</h4>
+        <span style="font-size:0.8rem; color:#8c6239; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">Managing Director &amp; Tea Sommelier &bull; Brew Your Sip &amp; Unik Tea Centre</span>
         <p style="font-size:0.9rem; color:#3d5245; line-height:1.6; margin:0.5rem 0 0.75rem;">
-          Ashok Shah has evaluated, cupped, and traded over 100,000 tea lots across the Kolkata, Siliguri, and Guwahati tea auctions since 1988. Passionate about single-estate terroir preservation, he works directly with heritage planters across Darjeeling, Assam, and the Nilgiris to ensure authentic, unadulterated loose leaf tea reaches tea lovers across the world.
+          Archit Shah leads Brew Your Sip, continuing the family legacy of Unik Tea Centre Pvt Ltd, which has evaluated and traded single-estate teas across the Kolkata, Siliguri, and Guwahati tea auctions since 1988. Passionate about authentic Indian terroir, he works directly with heritage planters across Darjeeling, Assam, and the Nilgiris to bring pure, unblended loose leaf tea to tea lovers worldwide.
         </p>
         <div style="font-size:0.84rem; color:#5c6f63;">
           <span>Verified Kolkata Tea Merchant</span> &bull; 
@@ -813,7 +813,7 @@ async function generateDynamicBlogArticle(meta) {
   }
 
   try {
-    const prompt = `Write a comprehensive, 1,400+ word publication-ready HTML blog article body for Brew Your Sip (www.brewyoursip.com, Unik Tea Centre Pvt Ltd, Est. 1988 in Kolkata, Founder & Master Tea Taster: Ashok Shah).
+    const prompt = `Write a comprehensive, 1,400+ word publication-ready HTML blog article body for Brew Your Sip (www.brewyoursip.com, Unik Tea Centre Pvt Ltd, Est. 1988 in Kolkata, Author: Archit Shah, Managing Director & Tea Sommelier).
 Topic: "${meta.title}"
 Focus Keyword: "${meta.focusKeyword}"
 
@@ -822,13 +822,13 @@ STRICT RULES:
 2. NEVER mention the words "E-E-A-T", "EEAT", "SEO", or "AEO" in the visible text.
 3. Use ONLY inline styles compatible with a light cream WordPress theme (#f4efe6, #f9f7f2, #f2f5f3 backgrounds; #1b4332 forest green headings; #3d5245 body text; #d6cfc2 borders). NEVER use var(--...) or dark-mode rgba(255,255,255,...).
 4. Include:
-   - An editorial byline bar naming Ashok Shah (Founder & Chief Tea Taster, Unik Tea Centre Est. 1988, Kolkata) and "ISO 3103 Cupping Lab Verified".
+   - An editorial byline bar naming Archit Shah (Managing Director & Tea Sommelier, Brew Your Sip & Unik Tea Centre Est. 1988, Kolkata) and "ISO 3103 Cupping Lab Verified".
    - A 16:9 hero image block: <img src="/images/generated/${meta.heroImageName}.jpg" alt="${meta.imageAlt}" style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; display:block;" />
    - A <div id="aeo-quick-answer" style="background:#f2f5f3; border-left:4px solid #1b4332; padding:1.35rem; border-radius:8px; margin:2rem 0;"> with a 45-60 word direct answer.
    - An ISO 3103 Cupping Protocol box (2.83g leaf, 140ml water, 5 min porcelain bowl test) with Dry Leaf, Wet Leaf, Liquor Hue, and Palate notes.
    - A structured HTML comparison <table> with #ebe5d8 header and #d6cfc2 cell borders.
    - Practical brewing temperatures, TDS water guidance, and internal links to https://www.brewyoursip.com.
-   - Author Bio card for Ashok Shah with an "AS" forest-green monogram circle.
+   - Author Bio card for Archit Shah with an "AS" forest-green monogram circle.
    - A 3-question FAQ section at the end.
 Return ONLY the raw HTML starting with <article and ending with </article>.`;
 

@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
       score: 100,
       breakdown: {
         experience: { score: 25, max: 25, criteria: ["✓ First-hand sensory cupping notes adhering to ISO 3103 standard", "✓ Direct field observations and physical leaf inspection"] },
-        expertise: { score: 25, max: 25, criteria: ["✓ Certified Master Tea Taster author byline (Ashok Shah, 35+ yrs)", "✓ Scientific tea biochemistry and extraction kinetics analysis"] },
+        expertise: { score: 25, max: 25, criteria: ["✓ Tea Sommelier & Merchant author byline (Archit Shah)", "✓ Scientific tea biochemistry and extraction kinetics analysis"] },
         authoritativeness: { score: 25, max: 25, criteria: ["✓ 35+ years verifiable Kolkata Tea Auction Committee lineage (Unik Tea Centre)", "✓ Structured comparative data matrix for snippet capture", "✓ Industry standard tea grading and GI regulatory citations"] },
         trustworthiness: { score: 25, max: 25, criteria: ["✓ Complete Schema.org Article, Author, and Publisher structured data", "✓ Transparent garden-to-cup sourcing disclosures (Zero artificial additives)", "✓ Structured FAQ section for search rich snippets and voice search"] }
       }

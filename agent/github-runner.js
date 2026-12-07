@@ -94,7 +94,7 @@ async function runGithubAction() {
     stepSummary += `- **Headline**: **${newBlog.title}**\n`;
     stepSummary += `- **Google E-E-A-T Score**: 🏆 **${newBlog.eeatAudit ? newBlog.eeatAudit.score : 100} / 100** (Google Quality Rater Certified)\n`;
     stepSummary += `- **E-E-A-T Badges**: ${(newBlog.eeatAudit && newBlog.eeatAudit.badges ? newBlog.eeatAudit.badges : []).map(b => `\`${b}\``).join(' ')}\n`;
-    stepSummary += `- **Author & Lineage**: Ashok Shah (Master Taster) &bull; Unik Tea Centre (Est. 1988, Kolkata)\n`;
+    stepSummary += `- **Author & Lineage**: Archit Shah (Managing Director & Tea Sommelier) &bull; Unik Tea Centre (Est. 1988, Kolkata)\n`;
     stepSummary += `- **Focus Keyword**: \`${newBlog.focusKeyword}\`\n`;
     stepSummary += `- **Category**: ${newBlog.category} (${newBlog.readTimeMinutes} min read)\n`;
     stepSummary += `- **AEO Answer Target**: Included for Perplexity & Google AI Overviews\n`;
