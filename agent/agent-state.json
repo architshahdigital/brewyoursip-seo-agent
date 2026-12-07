@@ -5,12 +5,32 @@
   "brand": "Brew Your Sip",
   "heritage": "Unik Tea Centre (Est. 1988, Kolkata)",
   "startedAt": "2026-09-22T08:44:40.872Z",
-  "lastRunAt": "2026-12-07T04:25:37.867Z",
+  "lastRunAt": "2026-12-07T04:44:12.820Z",
   "totalAuditsRun": 1,
   "totalBlogsCreated": 3,
   "totalGmbPostsQueued": 3,
   "shopifyThemeSynced": false,
   "logs": [
+    {
+      "timestamp": "2026-12-07T04:44:12.819Z",
+      "message": "GitHub Actions: Synced 15 GSC queries",
+      "type": "health"
+    },
+    {
+      "timestamp": "2026-12-07T04:44:11.752Z",
+      "message": "GitHub Actions: Processed GMB post \"Fresh 2026 Darjeeling First Flush Is Here! 🌸🍃\"",
+      "type": "local"
+    },
+    {
+      "timestamp": "2026-12-07T04:44:11.751Z",
+      "message": "GitHub Actions: Created blog \"How to Brew Loose Leaf Tea Without Bitterness: The Science of Water Temperature and Steeping\" [E-E-A-T: 100/100]",
+      "type": "blog"
+    },
+    {
+      "timestamp": "2026-12-07T04:44:06.103Z",
+      "message": "GitHub Actions: Verified site health (HTTP 200)",
+      "type": "health"
+    },
     {
       "timestamp": "2026-12-07T04:25:37.866Z",
       "message": "GitHub Actions: Synced 15 GSC queries",
@@ -238,26 +258,6 @@
     },
     {
       "timestamp": "2026-11-28T14:37:36.524Z",
-      "message": "GitHub Actions: Processed GMB post \"Fresh 2026 Darjeeling First Flush Is Here! 🌸🍃\"",
-      "type": "local"
-    },
-    {
-      "timestamp": "2026-11-28T14:37:36.522Z",
-      "message": "GitHub Actions: Created blog \"Darjeeling First Flush: The Definitive 2026 Guide to Himalayan Terroir and Spring Harvest\" [E-E-A-T: 100/100]",
-      "type": "blog"
-    },
-    {
-      "timestamp": "2026-11-28T14:37:30.834Z",
-      "message": "GitHub Actions: Verified site health (HTTP 200)",
-      "type": "health"
-    },
-    {
-      "timestamp": "2026-11-27T20:07:16.962Z",
-      "message": "GitHub Actions: Synced 15 GSC queries",
-      "type": "health"
-    },
-    {
-      "timestamp": "2026-11-27T20:07:15.692Z",
       "message": "GitHub Actions: Processed GMB post \"Fresh 2026 Darjeeling First Flush Is Here! 🌸🍃\"",
       "type": "local"
     }
@@ -537,7 +537,7 @@
     "connected": true,
     "siteUrl": "sc-domain:brewyoursip.com",
     "queryCount": 15,
-    "checkedAt": "2026-12-07T04:25:37.864Z"
+    "checkedAt": "2026-12-07T04:44:12.818Z"
   },
   "gscInsights": {
     "connected": true,
@@ -667,6 +667,7 @@
   },
   "publishedSlugs": [
     "darjeeling-first-flush-terroir-guide-2026",
-    "assam-orthodox-vs-ctc-tea-guide"
+    "assam-orthodox-vs-ctc-tea-guide",
+    "how-to-brew-loose-leaf-tea-without-bitterness"
   ]
 }
