@@ -5,12 +5,22 @@
   "brand": "Brew Your Sip",
   "heritage": "Unik Tea Centre (Est. 1988, Kolkata)",
   "startedAt": "2026-09-22T08:44:40.872Z",
-  "lastRunAt": "2026-12-08T13:31:02.958Z",
+  "lastRunAt": "2026-12-08T17:16:46.764Z",
   "totalAuditsRun": 1,
   "totalBlogsCreated": 8,
   "totalGmbPostsQueued": 3,
   "shopifyThemeSynced": false,
   "logs": [
+    {
+      "timestamp": "2026-12-08T17:16:46.054Z",
+      "message": "GitHub Actions: Synced 15 GSC queries & 0 Discover impressions",
+      "type": "health"
+    },
+    {
+      "timestamp": "2026-12-08T17:16:43.183Z",
+      "message": "GitHub Actions: Verified site health (HTTP 200)",
+      "type": "health"
+    },
     {
       "timestamp": "2026-12-08T13:31:02.419Z",
       "message": "GitHub Actions: Synced 15 GSC queries & 0 Discover impressions",
@@ -250,16 +260,6 @@
       "timestamp": "2026-12-04T06:26:57.299Z",
       "message": "GitHub Actions: Processed GMB post \"Fresh 2026 Darjeeling First Flush Is Here! 🌸🍃\"",
       "type": "local"
-    },
-    {
-      "timestamp": "2026-12-04T06:26:57.297Z",
-      "message": "GitHub Actions: Created blog \"Darjeeling First Flush: The Definitive 2026 Guide to Himalayan Terroir and Spring Harvest\" [E-E-A-T: 100/100]",
-      "type": "blog"
-    },
-    {
-      "timestamp": "2026-12-04T06:26:51.414Z",
-      "message": "GitHub Actions: Verified site health (HTTP 200)",
-      "type": "health"
     }
   ],
   "blogs": [
@@ -892,7 +892,7 @@
     "connected": true,
     "siteUrl": "sc-domain:brewyoursip.com",
     "queryCount": 15,
-    "checkedAt": "2026-12-08T13:31:02.417Z"
+    "checkedAt": "2026-12-08T17:16:46.051Z"
   },
   "gscInsights": {
     "connected": true,
@@ -1036,7 +1036,7 @@
     "difference-between-darjeeling-and-assam-tea"
   ],
   "wooGscAudit": {
-    "auditedAt": "2026-12-08T13:31:02.957Z",
+    "auditedAt": "2026-12-08T17:16:46.763Z",
     "totalProductsScanned": 16,
     "productIssuesCount": 0,
     "productIssues": [],
