@@ -124,6 +124,30 @@ async function fetchGscInsights(siteUrlOverride = null) {
       }));
     } catch (_) {}
 
+    let discoverRows = [];
+    try {
+      const discoverRes = await axios.post(
+        `https://www.googleapis.com/webmasters/v3/sites/${encodedSite}/searchAnalytics/query`,
+        {
+          startDate: fmt(startDate),
+          endDate: fmt(endDate),
+          searchType: 'discover',
+          dimensions: ['page'],
+          rowLimit: 15
+        },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+          timeout: 15000
+        }
+      );
+      discoverRows = (discoverRes.data.rows || []).map(r => ({
+        page: r.keys[0],
+        clicks: r.clicks,
+        impressions: r.impressions,
+        ctr: +(r.ctr * 100).toFixed(2)
+      }));
+    } catch (_) {}
+
     const rows = (analyticsRes.data.rows || []).map(r => ({
       query: r.keys[0],
       clicks: r.clicks,
@@ -132,11 +156,21 @@ async function fetchGscInsights(siteUrlOverride = null) {
       position: +r.position.toFixed(1)
     }));
 
+    const discoverTotals = discoverRows.reduce(
+      (acc, r) => ({ clicks: acc.clicks + r.clicks, impressions: acc.impressions + r.impressions }),
+      { clicks: 0, impressions: 0 }
+    );
+
     return {
       connected: true,
       siteUrl,
       period: `${fmt(startDate)} to ${fmt(endDate)}`,
       topQueries: rows,
+      discover: {
+        totalClicks: discoverTotals.clicks,
+        totalImpressions: discoverTotals.impressions,
+        topPages: discoverRows
+      },
       sitemaps
     };
   } catch (err) {

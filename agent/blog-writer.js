@@ -753,7 +753,7 @@ function generateFullBlogArticle(articleMeta, products = FALLBACK_PRODUCTS) {
   return {
     ...meta,
     html: htmlContent,
-    speakableSchema: generateSpeakableSchema(`https://brewyoursip.com/${meta.slug}/`, meta.title),
+    speakableSchema: generateSpeakableSchema(`https://brewyoursip.com/blogs/blogs/${meta.slug}/`, meta.title),
     eeatAudit: eeatAudit,
     createdAt: new Date().toISOString()
   };
@@ -834,14 +834,15 @@ Focus Keyword: "${meta.focusKeyword}"
 STRICT RULES:
 1. Do NOT include <h1>, <html>, <head>, or <body> tags. Start directly with <article class="artisan-blog-post" itemscope itemtype="https://schema.org/BlogPosting">.
 2. NEVER mention the words "E-E-A-T", "EEAT", "SEO", or "AEO" in the visible text.
-3. Use ONLY inline styles compatible with a light cream WordPress theme (#f4efe6, #f9f7f2, #f2f5f3 backgrounds; #1b4332 forest green headings; #3d5245 body text; #d6cfc2 borders). NEVER use var(--...) or dark-mode rgba(255,255,255,...).
-4. Include:
+3. Optimize for Google Discover engagement: open with a vivid, curiosity-driven first-hand Kolkata tea-room hook (no fluff or generic intros) and keep paragraphs crisp (2-3 sentences max) for mobile Discover readers.
+4. Use ONLY inline styles compatible with a light cream WordPress theme (#f4efe6, #f9f7f2, #f2f5f3 backgrounds; #1b4332 forest green headings; #3d5245 body text; #d6cfc2 borders). NEVER use var(--...) or dark-mode rgba(255,255,255,...).
+5. Include:
    - An editorial byline bar naming Archit Shah (Managing Director & Tea Sommelier, Brew Your Sip & Unik Tea Centre Est. 1988, Kolkata) and "ISO 3103 Cupping Lab Verified".
-   - A 16:9 hero image block: <img src="/images/generated/${meta.heroImageName}.jpg" alt="${meta.imageAlt}" style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; display:block;" />
+   - A 16:9 hero image block: <img src="/images/generated/${meta.heroImageName}.jpg" alt="${meta.imageAlt}" fetchpriority="high" loading="eager" style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; display:block;" />
    - A <div id="aeo-quick-answer" style="background:#f2f5f3; border-left:4px solid #1b4332; padding:1.35rem; border-radius:8px; margin:2rem 0;"> with a 45-60 word direct answer.
    - An ISO 3103 Cupping Protocol box (2.83g leaf, 140ml water, 5 min porcelain bowl test) with Dry Leaf, Wet Leaf, Liquor Hue, and Palate notes.
    - A structured HTML comparison <table> with #ebe5d8 header and #d6cfc2 cell borders.
-   - Practical brewing temperatures, TDS water guidance, and internal links to https://www.brewyoursip.com.
+   - Practical brewing temperatures, TDS water guidance, and internal links to https://brewyoursip.com/shop/.
    - Author Bio card for Archit Shah with an "AS" forest-green monogram circle.
    - A 3-question FAQ section at the end.
 Return ONLY the raw HTML starting with <article and ending with </article>.`;
@@ -864,7 +865,7 @@ Return ONLY the raw HTML starting with <article and ending with </article>.`;
       return {
         ...meta,
         html: generatedHtml,
-        speakableSchema: generateSpeakableSchema(`https://brewyoursip.com/${meta.slug}/`, meta.title),
+        speakableSchema: generateSpeakableSchema(`https://brewyoursip.com/blogs/blogs/${meta.slug}/`, meta.title),
         eeatAudit: auditEeatScore(generatedHtml, meta),
         generatedByGemini: true,
         createdAt: new Date().toISOString()

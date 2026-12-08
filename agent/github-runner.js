@@ -143,10 +143,11 @@ async function runGithubAction() {
 
   if (gscResult.connected) {
     freshState.gscInsights = gscResult;
-    console.log(`   🚀 Connected to GSC (${gscResult.siteUrl}) — Fetched ${gscResult.topQueries.length} top search queries (${gscResult.period})`);
-    stepSummary += `### 📊 4. Google Search Console (GSC)\n- **Site**: ${gscResult.siteUrl}\n- **Top Queries Fetched**: ${gscResult.topQueries.length} (${gscResult.period})\n\n`;
+    const disc = gscResult.discover || { totalClicks: 0, totalImpressions: 0, topPages: [] };
+    console.log(`   🚀 Connected to GSC (${gscResult.siteUrl}) — Fetched ${gscResult.topQueries.length} Web queries & ${disc.topPages.length} Discover pages (${disc.totalClicks} clicks / ${disc.totalImpressions} impressions)`);
+    stepSummary += `### 📊 4. Google Search Console (Web & Discover)\n- **Site**: ${gscResult.siteUrl}\n- **Web Top Queries**: ${gscResult.topQueries.length} (${gscResult.period})\n- **Google Discover**: ${disc.totalClicks} clicks / ${disc.totalImpressions} impressions (${disc.topPages.length} pages)\n\n`;
     saveState(freshState);
-    logActivity(`GitHub Actions: Synced ${gscResult.topQueries.length} GSC queries`, 'health');
+    logActivity(`GitHub Actions: Synced ${gscResult.topQueries.length} GSC queries & ${disc.totalImpressions} Discover impressions`, 'health');
   } else if (gscResult.skipped) {
     console.log(`   ℹ️ GSC API skipped: ${gscResult.reason}`);
     saveState(freshState);
