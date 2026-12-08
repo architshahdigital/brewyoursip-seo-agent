@@ -780,26 +780,41 @@ function pickNextBlogTopic(state) {
     ? state.gscInsights.topQueries
     : [];
 
+  const publishedTokensList = Array.from(published).map(s =>
+    new Set(s.split('-').filter(w => w.length > 2 && !['tea', 'guide', '2026', 'the', 'and', 'for'].includes(w)))
+  );
+
   for (const row of gscQueries) {
     const q = (row.query || '').trim();
     if (!q || q.length < 8 || /[$₹0-9]{3,}|\?$/.test(q) || !/[a-zA-Z]{3,}/.test(q)) continue;
     if (!/tea|chai|flush|darjeeling|assam|green|jasmine|brew|leaf/i.test(q)) continue;
+    // Skip Hinglish/state-trivia duplicates once one state-consumption post is published
+    if (/\b(rajya|sabse|jyada|jyaada|pine|peene|wala|bharat)\b/i.test(q)) continue;
+
     const slug = slugifyTopic(q);
-    if (!published.has(slug)) {
-      const titleCase = q.replace(/\b\w/g, c => c.toUpperCase());
-      return {
-        slug,
-        title: `${titleCase}: Master Tea Taster's Complete Guide`,
-        metaDescription: `Expert guide on ${q} by Brew Your Sip (Unik Tea Centre, Est. 1988). Tested ISO 3103 cupping notes, brewing science, and single-estate sourcing.`,
-        focusKeyword: q.toLowerCase(),
-        readTimeMinutes: 8,
-        category: "Tea Education & Craft",
-        heroImageName: `${slug.replace(/-/g, '_')}_16_9`,
-        heroImagePrompt: `Cinematic 16:9 wide shot commercial tea photography illustrating ${q}, steaming glass teapot and whole loose leaf tea on warm natural slate, morning sunlight, 8k.`,
-        imageAlt: `${titleCase} — Brew Your Sip single-estate loose leaf tea guide`,
-        topicSummary: `In-depth guide answering "${q}" with ISO 3103 cupping lab notes.`
-      };
-    }
+    if (published.has(slug)) continue;
+
+    // Skip near-duplicate topics sharing 2+ meaningful words with an already-published slug
+    const qTokens = slug.split('-').filter(w => w.length > 2 && !['tea', 'guide', '2026', 'the', 'and', 'for'].includes(w));
+    const isNearDuplicate = publishedTokensList.some(existing => {
+      const overlap = qTokens.filter(t => existing.has(t)).length;
+      return overlap >= 2;
+    });
+    if (isNearDuplicate) continue;
+
+    const titleCase = q.replace(/\b\w/g, c => c.toUpperCase());
+    return {
+      slug,
+      title: `${titleCase}: Master Tea Taster's Complete Guide`,
+      metaDescription: `Expert guide on ${q} by Brew Your Sip (Unik Tea Centre, Est. 1988). Tested ISO 3103 cupping notes, brewing science, and single-estate sourcing.`,
+      focusKeyword: q.toLowerCase(),
+      readTimeMinutes: 8,
+      category: "Tea Education & Craft",
+      heroImageName: `${slug.replace(/-/g, '_')}_16_9`,
+      heroImagePrompt: `Cinematic 16:9 wide shot commercial tea photography illustrating ${q}, steaming glass teapot and whole loose leaf tea on warm natural slate, morning sunlight, 8k.`,
+      imageAlt: `${titleCase} — Brew Your Sip single-estate loose leaf tea guide`,
+      topicSummary: `In-depth guide answering "${q}" with ISO 3103 cupping lab notes.`
+    };
   }
 
   // 3. Fall back to extended editorial topics
