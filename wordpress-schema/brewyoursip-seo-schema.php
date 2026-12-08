@@ -60,16 +60,39 @@ add_action( 'wp_head', function() {
     echo '<script type="application/ld+json">' . wp_json_encode( $org_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 
     if ( is_single() ) {
+        $thumb_url = get_the_post_thumbnail_url( get_the_ID(), 'full' );
         $speakable = array(
-            '@context' => 'https://schema.org',
-            '@type' => 'WebPage',
-            'name' => get_the_title(),
-            'url' => get_permalink(),
-            'speakable' => array(
-                '@type' => 'SpeakableSpecification',
+            '@context'      => 'https://schema.org',
+            '@type'         => array( 'WebPage', 'BlogPosting' ),
+            'headline'      => get_the_title(),
+            'name'          => get_the_title(),
+            'url'           => get_permalink(),
+            'datePublished' => get_the_date( 'c' ),
+            'dateModified'  => get_the_modified_date( 'c' ),
+            'author'        => array(
+                '@type'    => 'Person',
+                'name'     => 'Archit Shah',
+                'jobTitle' => 'Managing Director & Tea Sommelier',
+                'url'      => 'https://www.brewyoursip.com/pages/about-us',
+            ),
+            'publisher'     => array(
+                '@type' => 'Organization',
+                'name'  => 'Brew Your Sip',
+                'url'   => 'https://www.brewyoursip.com',
+            ),
+            'speakable'     => array(
+                '@type'       => 'SpeakableSpecification',
                 'cssSelector' => array( '#aeo-quick-answer', '.eeat-editorial-banner' )
             )
         );
+        if ( $thumb_url ) {
+            $speakable['image'] = array(
+                '@type'  => 'ImageObject',
+                'url'    => $thumb_url,
+                'width'  => 1376,
+                'height' => 768,
+            );
+        }
         echo '<script type="application/ld+json">' . wp_json_encode( $speakable, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
     }
 }, 5 );

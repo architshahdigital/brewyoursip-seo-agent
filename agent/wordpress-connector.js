@@ -92,16 +92,39 @@ add_action( 'wp_head', function() {
     echo '<script type="application/ld+json">' . wp_json_encode( $org_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\\n";
 
     if ( is_single() ) {
+        $thumb_url = get_the_post_thumbnail_url( get_the_ID(), 'full' );
         $speakable = array(
-            '@context' => 'https://schema.org',
-            '@type' => 'WebPage',
-            'name' => get_the_title(),
-            'url' => get_permalink(),
-            'speakable' => array(
-                '@type' => 'SpeakableSpecification',
+            '@context'      => 'https://schema.org',
+            '@type'         => array( 'WebPage', 'BlogPosting' ),
+            'headline'      => get_the_title(),
+            'name'          => get_the_title(),
+            'url'           => get_permalink(),
+            'datePublished' => get_the_date( 'c' ),
+            'dateModified'  => get_the_modified_date( 'c' ),
+            'author'        => array(
+                '@type'    => 'Person',
+                'name'     => 'Archit Shah',
+                'jobTitle' => 'Managing Director & Tea Sommelier',
+                'url'      => 'https://www.brewyoursip.com/pages/about-us',
+            ),
+            'publisher'     => array(
+                '@type' => 'Organization',
+                'name'  => 'Brew Your Sip',
+                'url'   => 'https://www.brewyoursip.com',
+            ),
+            'speakable'     => array(
+                '@type'       => 'SpeakableSpecification',
                 'cssSelector' => array( '#aeo-quick-answer', '.eeat-editorial-banner' )
             )
         );
+        if ( $thumb_url ) {
+            $speakable['image'] = array(
+                '@type'  => 'ImageObject',
+                'url'    => $thumb_url,
+                'width'  => 1376,
+                'height' => 768,
+            );
+        }
         echo '<script type="application/ld+json">' . wp_json_encode( $speakable, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\\n";
     }
 }, 5 );
@@ -323,9 +346,45 @@ async function publishToWordPress(articleData) {
   }
 }
 
+// Move specified duplicate/cannibalizing slugs to WordPress Trash (idempotent)
+async function cleanupDuplicateWpPosts(slugs = []) {
+  const wpUrl = (process.env.WP_URL || 'https://www.brewyoursip.com').replace(/\/+$/, '');
+  const wpUser = process.env.WP_USERNAME;
+  const wpAppPassword = process.env.WP_APP_PASSWORD;
+
+  if (!wpUser || !wpAppPassword || !Array.isArray(slugs) || slugs.length === 0) {
+    return { trashed: [] };
+  }
+
+  const authHeader = Buffer.from(`${wpUser}:${wpAppPassword}`).toString('base64');
+  const trashed = [];
+
+  for (const slug of slugs) {
+    try {
+      const checkRes = await axios.get(`${wpUrl}/wp-json/wp/v2/posts`, {
+        params: { slug, status: 'publish,draft', per_page: 5 },
+        timeout: 10000,
+        headers: { 'Authorization': `Basic ${authHeader}` }
+      });
+      if (Array.isArray(checkRes.data)) {
+        for (const post of checkRes.data) {
+          await axios.delete(`${wpUrl}/wp-json/wp/v2/posts/${post.id}`, {
+            timeout: 10000,
+            headers: { 'Authorization': `Basic ${authHeader}` }
+          });
+          trashed.push({ id: post.id, slug });
+        }
+      }
+    } catch (_) {}
+  }
+
+  return { trashed };
+}
+
 module.exports = {
   syncWordPressSchema,
   formatForWordPress,
   exportWordPressDraft,
-  publishToWordPress
+  publishToWordPress,
+  cleanupDuplicateWpPosts
 };

@@ -805,8 +805,8 @@ function pickNextBlogTopic(state) {
     const titleCase = q.replace(/\b\w/g, c => c.toUpperCase());
     return {
       slug,
-      title: `${titleCase}: Master Tea Taster's Complete Guide`,
-      metaDescription: `Expert guide on ${q} by Brew Your Sip (Unik Tea Centre, Est. 1988). Tested ISO 3103 cupping notes, brewing science, and single-estate sourcing.`,
+      title: `What Most Tea Drinkers Miss About ${titleCase} (Kolkata Tea Taster's Guide)`,
+      metaDescription: `Discover the truth about ${q} from Brew Your Sip (Unik Tea Centre, Est. 1988). Tested ISO 3103 cupping notes, brewing science, and single-estate sourcing.`,
       focusKeyword: q.toLowerCase(),
       readTimeMinutes: 8,
       category: "Tea Education & Craft",

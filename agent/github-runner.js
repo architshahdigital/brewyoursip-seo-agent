@@ -9,7 +9,7 @@ const axios = require('axios');
 const { loadState, saveState, logActivity } = require('./agent-worker');
 const { BLOG_EDITORIAL_CALENDAR, pickNextBlogTopic, generateDynamicBlogArticle } = require('./blog-writer');
 const { GMB_POST_SCHEDULE, generateNextGmbPost } = require('./gmb-local-agent');
-const { exportWordPressDraft, publishToWordPress, syncWordPressSchema } = require('./wordpress-connector');
+const { exportWordPressDraft, publishToWordPress, syncWordPressSchema, cleanupDuplicateWpPosts } = require('./wordpress-connector');
 const { fetchGscInsights, publishGmbPost } = require('./google-connectors');
 const { fetchLiveWooProducts } = require('./woocommerce-catalog');
 const { runWooAndGscAudit } = require('./woocommerce-auditor');
@@ -49,7 +49,15 @@ async function runGithubAction() {
     logActivity(`GitHub Actions Warning: ${err.message}`, 'warning');
   }
 
-  // 2. Blog Post Generation
+  // 1b. Clean up any duplicate cannibalizing WordPress posts
+  const cleanupRes = await cleanupDuplicateWpPosts([
+    'most-tea-consuming-state-in-india',
+    'bharat-me-sabse-jyada-chai-pine-wala-rajya'
+  ]);
+  if (cleanupRes.trashed && cleanupRes.trashed.length > 0) {
+    console.log(`   🧹 Moved ${cleanupRes.trashed.length} duplicate post(s) to WordPress Trash: ${cleanupRes.trashed.map(t => t.slug).join(', ')}`);
+    logActivity(`GitHub Actions: Trashed ${cleanupRes.trashed.length} duplicate WP post(s)`, 'wordpress');
+  }
   if (task === 'daily_cycle' || task === 'generate_blog') {
     console.log(`\n✍️ [2/3] Generating SEO, AEO & GEO Friendly Blog Guide...`);
     // Pick next unpublished topic (Calendar -> GSC Top Queries -> Extended Tea Topics)
