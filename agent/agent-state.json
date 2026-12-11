@@ -5,12 +5,27 @@
   "brand": "Brew Your Sip",
   "heritage": "Unik Tea Centre (Est. 1988, Kolkata)",
   "startedAt": "2026-09-22T08:44:40.872Z",
-  "lastRunAt": "2026-12-11T20:19:19.601Z",
+  "lastRunAt": "2026-12-11T22:31:39.364Z",
   "totalAuditsRun": 1,
   "totalBlogsCreated": 10,
   "totalGmbPostsQueued": 3,
   "shopifyThemeSynced": false,
   "logs": [
+    {
+      "timestamp": "2026-12-11T22:31:38.618Z",
+      "message": "GitHub Actions: Synced 15 GSC queries & 0 Discover impressions",
+      "type": "health"
+    },
+    {
+      "timestamp": "2026-12-11T22:31:37.692Z",
+      "message": "GitHub Actions: Processed GMB post \"Fresh 2026 Darjeeling First Flush Is Here! 🌸🍃\"",
+      "type": "local"
+    },
+    {
+      "timestamp": "2026-12-11T22:31:36.070Z",
+      "message": "GitHub Actions: Verified site health (HTTP 200)",
+      "type": "health"
+    },
     {
       "timestamp": "2026-12-11T20:19:19.002Z",
       "message": "GitHub Actions: Synced 15 GSC queries & 0 Discover impressions",
@@ -245,21 +260,6 @@
       "timestamp": "2026-12-06T14:45:36.131Z",
       "message": "GitHub Actions: Verified site health (HTTP 200)",
       "type": "health"
-    },
-    {
-      "timestamp": "2026-12-05T14:46:46.806Z",
-      "message": "GitHub Actions: Synced 15 GSC queries",
-      "type": "health"
-    },
-    {
-      "timestamp": "2026-12-05T14:46:46.015Z",
-      "message": "GitHub Actions: Processed GMB post \"Fresh 2026 Darjeeling First Flush Is Here! 🌸🍃\"",
-      "type": "local"
-    },
-    {
-      "timestamp": "2026-12-05T14:46:46.014Z",
-      "message": "GitHub Actions: Created blog \"Darjeeling First Flush: The Definitive 2026 Guide to Himalayan Terroir and Spring Harvest\" [E-E-A-T: 100/100]",
-      "type": "blog"
     }
   ],
   "blogs": [
@@ -1034,7 +1034,7 @@
     "connected": true,
     "siteUrl": "sc-domain:brewyoursip.com",
     "queryCount": 15,
-    "checkedAt": "2026-12-11T20:19:19.000Z"
+    "checkedAt": "2026-12-11T22:31:38.616Z"
   },
   "gscInsights": {
     "connected": true,
@@ -1180,7 +1180,7 @@
     "pearl-green-tea"
   ],
   "wooGscAudit": {
-    "auditedAt": "2026-12-11T20:19:19.601Z",
+    "auditedAt": "2026-12-11T22:31:39.363Z",
     "totalProductsScanned": 16,
     "productIssuesCount": 0,
     "productIssues": [],
