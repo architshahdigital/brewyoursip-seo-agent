@@ -58,7 +58,17 @@ async function runGithubAction() {
     console.log(`   🧹 Moved ${cleanupRes.trashed.length} duplicate post(s) to WordPress Trash: ${cleanupRes.trashed.map(t => t.slug).join(', ')}`);
     logActivity(`GitHub Actions: Trashed ${cleanupRes.trashed.length} duplicate WP post(s)`, 'wordpress');
   }
-  if (task === 'daily_cycle' || task === 'generate_blog') {
+  const utcDay = new Date().getUTCDay(); // 0=Sun, 1=Mon, ..., 4=Thu, 5=Fri
+  const shouldRunBlog =
+    task === 'daily_cycle' ||
+    task === 'generate_blog' ||
+    (task === 'audit' && (utcDay === 1 || utcDay === 4));
+  const shouldRunGmb =
+    task === 'daily_cycle' ||
+    task === 'generate_gmb' ||
+    (task === 'audit' && utcDay === 5);
+
+  if (shouldRunBlog) {
     console.log(`\n✍️ [2/3] Generating SEO, AEO & GEO Friendly Blog Guide...`);
     // Pick next unpublished topic (Calendar -> GSC Top Queries -> Extended Tea Topics)
     const wooProducts = await fetchLiveWooProducts();
@@ -115,7 +125,7 @@ async function runGithubAction() {
   }
 
   // 3. Local GMB Post (Queues & optionally auto-publishes via Google Business Profile API)
-  if (task === 'daily_cycle' || task === 'generate_gmb') {
+  if (shouldRunGmb) {
     console.log(`\n📍 [3/4] Processing Weekly Google Business Profile Update...`);
     const gmbIndex = state.gmbPosts.length % GMB_POST_SCHEDULE.length;
     const gmbPost = GMB_POST_SCHEDULE[gmbIndex];

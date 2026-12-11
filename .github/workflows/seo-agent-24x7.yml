@@ -1,14 +1,10 @@
 name: 24x7 Autonomous SEO, AEO, GEO & Local GMB Agent
 
 on:
-  # 1. Scheduled 24x7 Autonomous Cron Loops
+  # 1. Scheduled 24x7 Autonomous Cron Loop (Single reliable daily trigger; Mon/Thu blog & Fri GMB routed in runner)
   schedule:
-    # Daily at 06:00 UTC (11:30 AM IST) - Daily SEO Audit & Health Check
+    # Daily at 06:00 UTC (11:30 AM IST)
     - cron: '0 6 * * *'
-    # Mondays and Thursdays at 12:00 UTC - Autonomous Blog Factory (16:9 Image prompts & AEO)
-    - cron: '0 12 * * 1,4'
-    # Fridays at 08:00 UTC - Weekly Local Google Business Profile (GMB) Update
-    - cron: '0 8 * * 5'
 
   # 2. Manual 1-Click Trigger from GitHub Actions UI
   workflow_dispatch:
@@ -68,11 +64,7 @@ jobs:
           GBP_LOCATION_ID: ${{ secrets.GBP_LOCATION_ID }}
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            case "${{ github.event.schedule }}" in
-              "0 12 * * 1,4") TASK_NAME="generate_blog" ;;
-              "0 8 * * 5")    TASK_NAME="generate_gmb" ;;
-              *)              TASK_NAME="audit" ;;
-            esac
+            TASK_NAME="audit"
           else
             TASK_NAME="${{ github.event.inputs.task || 'daily_cycle' }}"
           fi
