@@ -803,10 +803,13 @@ function pickNextBlogTopic(state) {
     if (isNearDuplicate) continue;
 
     const titleCase = q.replace(/\b\w/g, c => c.toUpperCase());
+    const conciseTitle = `${titleCase}: Guide & Tasting Notes`.length <= 60
+      ? `${titleCase}: Guide & Tasting Notes`
+      : titleCase.slice(0, 60);
     return {
       slug,
-      title: `What Most Tea Drinkers Miss About ${titleCase} (Kolkata Tea Taster's Guide)`,
-      metaDescription: `Discover the truth about ${q} from Brew Your Sip (Unik Tea Centre, Est. 1988). Tested ISO 3103 cupping notes, brewing science, and single-estate sourcing.`,
+      title: conciseTitle,
+      metaDescription: `Discover ${q} with Brew Your Sip (Est. 1988). Tested ISO 3103 cupping notes, brewing science & single-estate loose leaf teas.`,
       focusKeyword: q.toLowerCase(),
       readTimeMinutes: 8,
       category: "Tea Education & Craft",

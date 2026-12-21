@@ -9,7 +9,7 @@ const axios = require('axios');
 const { loadState, saveState, logActivity } = require('./agent-worker');
 const { BLOG_EDITORIAL_CALENDAR, pickNextBlogTopic, generateDynamicBlogArticle } = require('./blog-writer');
 const { GMB_POST_SCHEDULE, generateNextGmbPost } = require('./gmb-local-agent');
-const { exportWordPressDraft, publishToWordPress, syncWordPressSchema, cleanupDuplicateWpPosts } = require('./wordpress-connector');
+const { exportWordPressDraft, publishToWordPress, syncWordPressSchema, cleanupDuplicateWpPosts, optimizeCtrYoastTitles } = require('./wordpress-connector');
 const { fetchGscInsights, publishGmbPost } = require('./google-connectors');
 const { fetchLiveWooProducts } = require('./woocommerce-catalog');
 const { runWooAndGscAudit } = require('./woocommerce-auditor');
@@ -57,6 +57,13 @@ async function runGithubAction() {
   if (cleanupRes.trashed && cleanupRes.trashed.length > 0) {
     console.log(`   🧹 Moved ${cleanupRes.trashed.length} duplicate post(s) to WordPress Trash: ${cleanupRes.trashed.map(t => t.slug).join(', ')}`);
     logActivity(`GitHub Actions: Trashed ${cleanupRes.trashed.length} duplicate WP post(s)`, 'wordpress');
+  }
+
+  // 1c. Optimize Yoast SEO Titles & Meta Descriptions for high-impression low-CTR GSC pages
+  const ctrOptRes = await optimizeCtrYoastTitles();
+  if (ctrOptRes.updated && ctrOptRes.updated.length > 0) {
+    console.log(`   🎯 Optimized Yoast CTR Titles/Meta on ${ctrOptRes.updated.length} post(s): ${ctrOptRes.updated.map(u => u.slug).join(', ')}`);
+    logActivity(`GitHub Actions: Optimized Yoast CTR titles on ${ctrOptRes.updated.length} post(s)`, 'wordpress');
   }
   const utcDay = new Date().getUTCDay(); // 0=Sun, 1=Mon, ..., 4=Thu, 5=Fri
   const shouldRunBlog =

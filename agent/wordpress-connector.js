@@ -381,10 +381,79 @@ async function cleanupDuplicateWpPosts(slugs = []) {
   return { trashed };
 }
 
+// Optimize Yoast SEO Titles & Meta Descriptions on high-impression, low-CTR WordPress posts
+async function optimizeCtrYoastTitles() {
+  const wpUrl = (process.env.WP_URL || 'https://www.brewyoursip.com').replace(/\/+$/, '');
+  const wpUser = process.env.WP_USERNAME;
+  const wpAppPassword = process.env.WP_APP_PASSWORD;
+
+  if (!wpUser || !wpAppPassword) {
+    return { updated: [], skipped: true };
+  }
+
+  const authHeader = Buffer.from(`${wpUser}:${wpAppPassword}`).toString('base64');
+  const targets = [
+    {
+      slug: 'highest-tea-consumption-state-in-india',
+      title: 'Which State Drinks the Most Tea in India? (2026 Ranking)',
+      desc: 'See which Indian state drinks the most tea (plus top chai-loving states by per-capita cups) & shop fresh single-estate Assam & Darjeeling teas.',
+      kw: 'highest tea consumption state in india'
+    },
+    {
+      slug: 'top-10-tea-producing-states-in-india-a-comprehensive-guide',
+      title: 'Top 10 Tea Producing States in India (2026 Data & Map)',
+      desc: "Assam, West Bengal & Tamil Nadu lead India's tea harvest. See Tea Board production shares by state and taste single-estate teas from each region.",
+      kw: 'tea producing states in india'
+    },
+    {
+      slug: 'difference-between-darjeeling-and-assam-tea',
+      title: 'Darjeeling vs Assam Tea: 5 Key Differences (Taste & Price)',
+      desc: 'Compare Darjeeling vs Assam tea by flavor, caffeine, flush, and milk pairing. Discover which single-estate tea fits your daily cup from ₹449.',
+      kw: 'difference between darjeeling and assam tea'
+    }
+  ];
+
+  const updated = [];
+  for (const t of targets) {
+    try {
+      const checkRes = await axios.get(`${wpUrl}/wp-json/wp/v2/posts`, {
+        params: { slug: t.slug, status: 'publish', per_page: 1 },
+        timeout: 10000,
+        headers: { 'Authorization': `Basic ${authHeader}` }
+      });
+      if (!Array.isArray(checkRes.data) || checkRes.data.length === 0) continue;
+      const post = checkRes.data[0];
+      const currentYoastTitle = post.yoast_head_json && post.yoast_head_json.title;
+      if (currentYoastTitle === t.title) continue;
+
+      await axios.post(`${wpUrl}/wp-json/wp/v2/posts/${post.id}`, {
+        meta: {
+          _yoast_wpseo_title: t.title,
+          _yoast_wpseo_metadesc: t.desc,
+          _yoast_wpseo_focuskw: t.kw,
+          rank_math_title: t.title,
+          rank_math_description: t.desc,
+          rank_math_focus_keyword: t.kw
+        }
+      }, {
+        timeout: 15000,
+        headers: {
+          'Authorization': `Basic ${authHeader}`,
+          'Content-Type': 'application/json'
+        }
+      });
+      updated.push({ id: post.id, slug: t.slug, title: t.title });
+    } catch (_) {}
+  }
+
+  return { updated, skipped: false };
+}
+
 module.exports = {
   syncWordPressSchema,
   formatForWordPress,
   exportWordPressDraft,
   publishToWordPress,
-  cleanupDuplicateWpPosts
+  cleanupDuplicateWpPosts,
+  optimizeCtrYoastTitles
 };
