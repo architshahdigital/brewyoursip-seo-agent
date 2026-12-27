@@ -5,12 +5,22 @@
   "brand": "Brew Your Sip",
   "heritage": "Unik Tea Centre (Est. 1988, Kolkata)",
   "startedAt": "2026-09-22T08:44:40.872Z",
-  "lastRunAt": "2026-12-26T12:00:09.988Z",
+  "lastRunAt": "2026-12-27T12:13:07.810Z",
   "totalAuditsRun": 1,
   "totalBlogsCreated": 15,
   "totalGmbPostsQueued": 3,
   "shopifyThemeSynced": false,
   "logs": [
+    {
+      "timestamp": "2026-12-27T12:13:07.140Z",
+      "message": "GitHub Actions: Synced 15 GSC queries & 0 Discover impressions",
+      "type": "health"
+    },
+    {
+      "timestamp": "2026-12-27T12:13:03.160Z",
+      "message": "GitHub Actions: Verified site health (HTTP 200)",
+      "type": "health"
+    },
     {
       "timestamp": "2026-12-26T12:00:09.315Z",
       "message": "GitHub Actions: Synced 15 GSC queries & 0 Discover impressions",
@@ -250,16 +260,6 @@
       "timestamp": "2026-12-11T20:19:09.777Z",
       "message": "GitHub Actions: Verified site health (HTTP 200)",
       "type": "health"
-    },
-    {
-      "timestamp": "2026-12-11T05:44:49.008Z",
-      "message": "GitHub Actions: Synced 15 GSC queries & 0 Discover impressions",
-      "type": "health"
-    },
-    {
-      "timestamp": "2026-12-11T05:44:47.958Z",
-      "message": "GitHub Actions: Created blog \"What Most Tea Drinkers Miss About Is Green Tea And Jasmine Tea The Same (Kolkata Tea Taster's Guide)\" [E-E-A-T: 100/100]",
-      "type": "blog"
     }
   ],
   "blogs": [
@@ -1389,19 +1389,19 @@
     "connected": true,
     "siteUrl": "sc-domain:brewyoursip.com",
     "queryCount": 15,
-    "checkedAt": "2026-12-26T12:00:09.311Z"
+    "checkedAt": "2026-12-27T12:13:07.137Z"
   },
   "gscInsights": {
     "connected": true,
     "siteUrl": "sc-domain:brewyoursip.com",
-    "period": "2026-11-28 to 2026-12-26",
+    "period": "2026-11-29 to 2026-12-27",
     "topQueries": [
       {
         "query": "tea producing states in india",
         "clicks": 4,
-        "impressions": 424,
-        "ctr": 0.94,
-        "position": 7.9
+        "impressions": 460,
+        "ctr": 0.87,
+        "position": 7.7
       },
       {
         "query": "highest tea consumption state in india",
@@ -1418,32 +1418,32 @@
         "position": 2.2
       },
       {
-        "query": "highest tea consuming state in india",
-        "clicks": 2,
-        "impressions": 61,
-        "ctr": 3.28,
-        "position": 1.6
-      },
-      {
         "query": "most tea drinking state in india",
-        "clicks": 2,
-        "impressions": 96,
-        "ctr": 2.08,
-        "position": 1.6
+        "clicks": 3,
+        "impressions": 99,
+        "ctr": 3.03,
+        "position": 1.5
       },
       {
         "query": "which state drink more tea in india",
-        "clicks": 2,
-        "impressions": 123,
-        "ctr": 1.63,
+        "clicks": 3,
+        "impressions": 120,
+        "ctr": 2.5,
         "position": 1.5
+      },
+      {
+        "query": "highest tea consuming state in india",
+        "clicks": 2,
+        "impressions": 60,
+        "ctr": 3.33,
+        "position": 1.6
       },
       {
         "query": "bharat me sabse jyada chai pine vala rajya konsa hai",
         "clicks": 1,
         "impressions": 102,
         "ctr": 0.98,
-        "position": 3.8
+        "position": 3.7
       },
       {
         "query": "brew and sip",
@@ -1462,44 +1462,44 @@
       {
         "query": "highest tea drinking state in india",
         "clicks": 1,
-        "impressions": 16,
-        "ctr": 6.25,
-        "position": 1.6
+        "impressions": 17,
+        "ctr": 5.88,
+        "position": 1.5
       },
       {
         "query": "largest tea producer state in india",
         "clicks": 1,
         "impressions": 19,
         "ctr": 5.26,
-        "position": 7.4
+        "position": 7.2
+      },
+      {
+        "query": "leading producer of tea in india",
+        "clicks": 1,
+        "impressions": 107,
+        "ctr": 0.93,
+        "position": 8.8
       },
       {
         "query": "most tea consuming state in india",
         "clicks": 1,
-        "impressions": 219,
+        "impressions": 217,
         "ctr": 0.46,
         "position": 1.9
       },
       {
         "query": "sabse jyada chai peene wala rajya kaun sa hai",
         "clicks": 1,
-        "impressions": 72,
-        "ctr": 1.39,
-        "position": 4.5
+        "impressions": 74,
+        "ctr": 1.35,
+        "position": 4.6
       },
       {
         "query": "tea consumption in india",
         "clicks": 1,
         "impressions": 23,
         "ctr": 4.35,
-        "position": 6
-      },
-      {
-        "query": "tea consumption in india state wise",
-        "clicks": 1,
-        "impressions": 46,
-        "ctr": 2.17,
-        "position": 5.7
+        "position": 7.8
       }
     ],
     "discover": {
@@ -1540,7 +1540,7 @@
     "pearl-green-tea-gunpowder-brewing-guide"
   ],
   "wooGscAudit": {
-    "auditedAt": "2026-12-26T12:00:09.987Z",
+    "auditedAt": "2026-12-27T12:13:07.809Z",
     "totalProductsScanned": 16,
     "productIssuesCount": 0,
     "productIssues": [],
@@ -1563,32 +1563,32 @@
       },
       {
         "type": "LOW_CTR_TOP5",
-        "query": "highest tea consuming state in india",
-        "position": 1.6,
-        "impressions": 61,
-        "ctr": "3.28%",
-        "action": "Optimize Yoast SEO Title & Meta Description for \"highest tea consuming state in india\" with price/fresh-harvest hook to boost CTR."
-      },
-      {
-        "type": "LOW_CTR_TOP5",
         "query": "most tea drinking state in india",
-        "position": 1.6,
-        "impressions": 96,
-        "ctr": "2.08%",
+        "position": 1.5,
+        "impressions": 99,
+        "ctr": "3.03%",
         "action": "Optimize Yoast SEO Title & Meta Description for \"most tea drinking state in india\" with price/fresh-harvest hook to boost CTR."
       },
       {
         "type": "LOW_CTR_TOP5",
         "query": "which state drink more tea in india",
         "position": 1.5,
-        "impressions": 123,
-        "ctr": "1.63%",
+        "impressions": 120,
+        "ctr": "2.5%",
         "action": "Optimize Yoast SEO Title & Meta Description for \"which state drink more tea in india\" with price/fresh-harvest hook to boost CTR."
       },
       {
         "type": "LOW_CTR_TOP5",
+        "query": "highest tea consuming state in india",
+        "position": 1.6,
+        "impressions": 60,
+        "ctr": "3.33%",
+        "action": "Optimize Yoast SEO Title & Meta Description for \"highest tea consuming state in india\" with price/fresh-harvest hook to boost CTR."
+      },
+      {
+        "type": "LOW_CTR_TOP5",
         "query": "bharat me sabse jyada chai pine vala rajya konsa hai",
-        "position": 3.8,
+        "position": 3.7,
         "impressions": 102,
         "ctr": "0.98%",
         "action": "Optimize Yoast SEO Title & Meta Description for \"bharat me sabse jyada chai pine vala rajya konsa hai\" with price/fresh-harvest hook to boost CTR."
@@ -1596,25 +1596,25 @@
       {
         "type": "LOW_CTR_TOP5",
         "query": "highest tea drinking state in india",
-        "position": 1.6,
-        "impressions": 16,
-        "ctr": "6.25%",
+        "position": 1.5,
+        "impressions": 17,
+        "ctr": "5.88%",
         "action": "Optimize Yoast SEO Title & Meta Description for \"highest tea drinking state in india\" with price/fresh-harvest hook to boost CTR."
       },
       {
         "type": "LOW_CTR_TOP5",
         "query": "most tea consuming state in india",
         "position": 1.9,
-        "impressions": 219,
+        "impressions": 217,
         "ctr": "0.46%",
         "action": "Optimize Yoast SEO Title & Meta Description for \"most tea consuming state in india\" with price/fresh-harvest hook to boost CTR."
       },
       {
         "type": "LOW_CTR_TOP5",
         "query": "sabse jyada chai peene wala rajya kaun sa hai",
-        "position": 4.5,
-        "impressions": 72,
-        "ctr": "1.39%",
+        "position": 4.6,
+        "impressions": 74,
+        "ctr": "1.35%",
         "action": "Optimize Yoast SEO Title & Meta Description for \"sabse jyada chai peene wala rajya kaun sa hai\" with price/fresh-harvest hook to boost CTR."
       }
     ]
